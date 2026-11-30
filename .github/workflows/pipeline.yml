@@ -35,14 +35,6 @@ jobs:
         uses: 'actions/setup-python@v5'
         with:
           python-version: '3.11'
-          cache: 'pip'
-
-      - name: 'Cache FastEmbed models'
-        if: github.event_name != 'push'
-        uses: 'actions/cache@v4'
-        with:
-          path: ~/.cache/fastembed
-          key: 'fastembed-bge-small-en-v1.5'
 
       - name: 'Install dependencies'
         if: github.event_name != 'push'
